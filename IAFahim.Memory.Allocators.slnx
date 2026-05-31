@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/IAFahim.Memory.Allocators/IAFahim.Memory.Allocators.csproj" />
+  </Folder>
+  <Folder Name="/src/IAFahim.Memory.Allocators/" />
+  <Folder Name="/src/IAFahim.Memory.Allocators/src-deps/">
+    <Project Path="src/IAFahim.Memory.Allocators/src-deps/IAFahim.Collections.NoDeps/IAFahim.Collections.NoDeps.csproj" />
+  </Folder>
+</Solution>
