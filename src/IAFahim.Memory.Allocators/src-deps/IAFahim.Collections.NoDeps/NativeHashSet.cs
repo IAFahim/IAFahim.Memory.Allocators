@@ -54,6 +54,8 @@ namespace Unity.Collections
             }
         }
 
+        public readonly bool IsEmpty => this.state == null || this.state->Length == 0;
+
         public readonly int Length
         {
             [MethodImpl(MethodImplOptions.AggressiveInlining)]
