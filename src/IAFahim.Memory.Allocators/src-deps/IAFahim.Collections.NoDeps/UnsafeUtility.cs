@@ -55,7 +55,7 @@ namespace Unity.Collections.LowLevel.Unsafe
 
         private struct AlignOfHelper<T> where T : unmanaged
         {
-            private byte Dummy;
+            private byte Dummy { get; set; }
 #pragma warning disable CS0649
             public T Data;
 #pragma warning restore CS0649

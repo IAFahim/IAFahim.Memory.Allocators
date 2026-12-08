@@ -45,15 +45,12 @@ namespace IAFahim.Memory.Allocators
 
         public void FreeAll()
         {
-            NativeArray<Ptr> array = this.allocated.ToNativeArray(Allocator.Temp);
+            if (this.allocated.IsEmpty)
+                return;
 
-            for (int i = 0; i < array.Length; i++)
-            {
-                Ptr ptr = array[i];
+            foreach (Ptr ptr in this.allocated)
                 AllocatorManager.Free(this.Allocator, ptr);
-            }
 
-            array.Dispose();
             this.allocated.Clear();
         }
 

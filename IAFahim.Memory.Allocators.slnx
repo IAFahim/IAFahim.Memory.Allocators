@@ -6,4 +6,7 @@
   <Folder Name="/src/IAFahim.Memory.Allocators/src-deps/">
     <Project Path="src/IAFahim.Memory.Allocators/src-deps/IAFahim.Collections.NoDeps/IAFahim.Collections.NoDeps.csproj" />
   </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/FreeAll.Checks/FreeAll.Checks.csproj" />
+  </Folder>
 </Solution>
