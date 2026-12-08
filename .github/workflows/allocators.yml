@@ -1,0 +1,36 @@
+name: Allocator checks
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Release allocator checks (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@0f4a354dd5547a28c70b7853dbd95d5b67886e73
+        with:
+          dotnet-version: 10.0.401
+      - run: dotnet new globaljson --sdk-version 10.0.401 --roll-forward disable
+      - run: dotnet restore IAFahim.Memory.Allocators.slnx -warnaserror -m:1
+      - run: dotnet build IAFahim.Memory.Allocators.slnx -c Release --no-restore -warnaserror -m:1
+      - name: Run both allocator checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$(dotnet tests/FreeAll.Checks/bin/Release/net10.0/FreeAll.Checks.dll)"
+          printf '%s\n' "$output"
+          [[ "${output//$'\r'/}" == $'PASS shipped lifecycle\nPASS source-linked free accounting' ]]
